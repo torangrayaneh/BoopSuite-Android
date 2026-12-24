@@ -1,23 +1,24 @@
 # BoopSuite Android
 
-An Android-native Wi-Fi visibility and diagnostics app inspired by the observable network-inventory features of the original BoopSuite project.
+An Android-native Wi-Fi environment viewer inspired by the discovery and reporting portions of the original Linux/Python BoopSuite project.
 
-## Current implementation
-- Lists nearby Wi-Fi scan results exposed by Android.
-- Shows SSID, BSSID, advertised security capabilities, frequency, and signal strength.
-- Requests the runtime permissions required for Wi-Fi scan results.
-- Builds a debug APK through GitHub Actions.
+## Implemented in this Android build
+- Nearby Wi-Fi scan results exposed by Android's public Wi-Fi API.
+- SSID, BSSID, advertised security capabilities, frequency, estimated channel, band and RSSI.
+- Signal strength indicator and signal-level sorting.
+- Search by SSID, BSSID or security mode.
+- Filter by 2.4, 5 and 6 GHz bands.
+- Detail sheet with copy-to-clipboard.
+- Local CSV report export through Android's document picker.
+- Basic visible-configuration warnings for open/unknown and legacy WEP/WPA networks.
+- Dark UI and Persian labels.
 
-## Important platform limitations
-The original project targets Linux and relies on Python, desktop Tkinter, Scapy/Pyric, privileged packet capture, and wireless monitor-mode support. Those capabilities cannot be transparently carried over to a standard Android app. Android's public Wi-Fi APIs expose a more limited set of scan results, and scan frequency is throttled by the operating system and device firmware.
+## Platform and feature limits
+This is not a one-to-one port of the original Linux application. Android's public Wi-Fi scan APIs do **not** expose arbitrary 802.11 monitor-mode frames, packet injection, EAPOL capture, or low-level channel hopping. These capabilities are therefore not falsely presented as implemented.
 
-This Android port does not capture authentication handshakes, inject packets, recover Wi-Fi passwords, or stop system networking services. Advanced diagnostics will be added only where Android APIs and the device hardware support them safely and legitimately.
+Some Android devices/versions throttle scans or require location services and runtime permissions. A displayed open/unknown label is based on the scan result's advertised capabilities and is not a complete security audit. A clean warning does not prove a network is secure.
+
+Use only on networks and equipment you own or are explicitly authorized to assess.
 
 ## Build
-Open this repository in Android Studio or run:
-
-```bash
-gradle assembleDebug
-```
-
-The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. A successful GitHub Actions run also publishes it as the `BoopSuite-debug-apk` artifact.
+GitHub Actions workflow **Android APK** builds a debug APK on every push to `main` and uploads it as an artifact named `BoopSuite-debug-apk`. The debug APK is suitable for testing; it is not a Play Store release signing configuration.
