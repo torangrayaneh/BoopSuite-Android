@@ -45,7 +45,7 @@ data class NetworkRow(
     val timestamp: Long
 ) {
     val security: String get() = when {
-        capabilities.contains("WPA3", true) -> "WPA3"
+        capabilities.contains("WPA3", true) || capabilities.contains("SAE", true) -> "WPA3"
         capabilities.contains("WPA2", true) -> "WPA2"
         capabilities.contains("WPA", true) -> "WPA"
         capabilities.contains("WEP", true) -> "WEP"
@@ -321,7 +321,7 @@ private fun WifiScannerScreen(
         Spacer(Modifier.height(8.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
             items(filtered, key = { it.bssid }) { network ->
-                ElevatedCard(Modifier.fillMaxWidth(), onClick = { selected = network }) {
+                ElevatedCard(onClick = { selected = network }, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(network.ssid, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
